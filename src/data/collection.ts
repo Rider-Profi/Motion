@@ -1,5 +1,6 @@
 export type Discipline = "running" | "outdoor" | "football";
 export interface Product {
+  slug: string;
   name: string;
   price: number;
   photo: string;
@@ -27,6 +28,7 @@ export const chapters: Chapter[] = [
     accent: "#FF642E",
     product: {
       name: "Pace Flow",
+      slug: "pace-flow",
       price: 14900,
       photo: "runner",
       photoAlt: "Красный беговой кроссовок с сетчатым верхом, вид сбоку",
@@ -60,6 +62,7 @@ export const chapters: Chapter[] = [
     accent: "#B9D5A0",
     product: {
       name: "Ridge High",
+      slug: "ridge-high",
       price: 18900,
       photo: "ridge-high",
       photoAlt:
@@ -94,6 +97,7 @@ export const chapters: Chapter[] = [
     accent: "#B8FF35",
     product: {
       name: "Strike FG",
+      slug: "strike-fg",
       price: 16900,
       photo: "strike-fg",
       photoAlt:

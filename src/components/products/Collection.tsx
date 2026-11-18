@@ -1,5 +1,6 @@
 import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { ProductFocus } from "./ProductFocus";
+import { linkedChapter, productHash } from "./productLink";
 import { useEffect, useRef, useState } from "react";
 import { chapters, price, type Chapter } from "../../data/collection";
 import { useCollection } from "../../stores/collection";
@@ -37,7 +38,15 @@ function ProductCard({
     </article>
   );
 }
-function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
+function ProductDetails({
+  c,
+  close,
+  browse,
+}: {
+  c: Chapter;
+  close: () => void;
+  browse: () => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current!;
@@ -48,22 +57,51 @@ function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
     <dialog
       className="focus-dialog"
       ref={ref}
-      onCancel={close}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
       aria-labelledby="details-title"
       onClick={(e) => {
         if (e.target === ref.current) close();
       }}
     >
-      <ProductFocus chapter={c} close={close} />
+      <ProductFocus chapter={c} close={close} browse={browse} />
     </dialog>
   );
 }
 export function Collection() {
   const { filter, select } = useCollection();
-  const [current, setCurrent] = useState<Chapter | null>(null);
+  const [current, setCurrent] = useState(linkedChapter);
   const opener = useRef<HTMLButtonElement | null>(null);
-  function dismiss() {
+  useEffect(() => {
+    const sync = () => setCurrent(linkedChapter());
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
+  function browse() {
+    if (!current) return;
+    select(current.id);
+    history.replaceState(null, "", "#collection");
+    opener.current = null;
     setCurrent(null);
+    requestAnimationFrame(() => {
+      document.getElementById("collection")?.scrollIntoView();
+      document
+        .querySelector<HTMLButtonElement>(".filters button[aria-pressed=true]")
+        ?.focus({ preventScroll: true });
+    });
+  }
+  function dismiss() {
+    if (!opener.current || !history.state?.motionProduct) {
+      browse();
+      return;
+    }
+    history.back();
     requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
   }
   return (
@@ -98,13 +136,25 @@ export function Collection() {
                 c={c}
                 open={(button) => {
                   opener.current = button;
+                  history.pushState(
+                    { motionProduct: true },
+                    "",
+                    productHash(c.product),
+                  );
                   setCurrent(c);
                 }}
               />
             ))}
         </div>
       </div>
-      {current && <ProductDetails c={current} close={dismiss} />}
+      {current && (
+        <ProductDetails
+          key={current.product.slug}
+          c={current}
+          close={dismiss}
+          browse={browse}
+        />
+      )}
     </section>
   );
 }

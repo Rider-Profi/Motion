@@ -213,3 +213,29 @@ dialog.focus-dialog {
     transition: none;
   }
 }
+.product-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  border-top: 1px solid #cfcdc4;
+}
+.product-links button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+.focus-spec [role="status"],
+.manual-link {
+  font-size: 13px;
+}
+.manual-link,
+.manual-link input {
+  display: block;
+  width: 100%;
+}
+.manual-link input {
+  border: 1px solid #9b9d95;
+  padding: 7px;
+}

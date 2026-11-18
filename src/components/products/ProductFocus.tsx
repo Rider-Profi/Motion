@@ -2,6 +2,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { price, type Product, type Chapter } from "../../data/collection";
 import "../../styles/product-focus.css";
 import { SizePicker } from "./SizePicker";
+import { productHash } from "./productLink";
 
 function PhotoZoom({ product }: { product: Product }) {
   const { name, photo: asset, photoAlt, photoWidth } = product;
@@ -75,11 +76,26 @@ function PhotoZoom({ product }: { product: Product }) {
 export function ProductFocus({
   chapter,
   close,
+  browse,
 }: {
   chapter: Chapter;
   close: () => void;
+  browse: () => void;
 }) {
   const p = chapter.product;
+  const [share, setShare] = useState<"idle" | "copied" | "manual">("idle");
+  const url = new URL(
+    productHash(p),
+    window.location.origin + window.location.pathname,
+  ).href;
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setShare("copied");
+    } catch {
+      setShare("manual");
+    }
+  }
   return (
     <div
       className="product-focus"
@@ -115,6 +131,27 @@ export function ProductFocus({
               </div>
             ))}
           </dl>
+          <div className="product-links">
+            <button type="button" onClick={copyLink}>
+              Скопировать ссылку
+            </button>
+            <button type="button" onClick={browse}>
+              К подборке {chapter.title} ↗
+            </button>
+          </div>
+          <span role="status">
+            {share === "copied" ? "Ссылка скопирована" : ""}
+          </span>
+          {share === "manual" && (
+            <label className="manual-link">
+              Ссылка для копирования
+              <input
+                readOnly
+                value={url}
+                onFocus={(e) => e.currentTarget.select()}
+              />
+            </label>
+          )}
         </section>
       </div>
     </div>
