@@ -23,7 +23,7 @@ dialog.focus-dialog {
   content: "";
   width: 8px;
   height: 8px;
-  background: #ff642e;
+  background: var(--accent);
 }
 .focus-bar button {
   width: 44px;
@@ -44,7 +44,7 @@ dialog.focus-dialog {
   display: block;
   overflow: hidden;
   aspect-ratio: 3/2;
-  background: #c8122a;
+  background: #191f29;
   cursor: zoom-in;
 }
 .focus-photo:focus-visible {

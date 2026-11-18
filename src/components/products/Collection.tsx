@@ -22,7 +22,7 @@ function ProductCard({
           sizes="(max-width: 700px) 92vw, (max-width: 1800px) 30vw, 560px"
           loading="lazy"
           asset={c.product.photo}
-          alt={"Демонстрация обуви для направления " + c.title}
+          alt={c.product.photoAlt}
         />
       </button>
       <div className="meta category">{c.title}</div>
@@ -46,7 +46,7 @@ function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
   }, []);
   return (
     <dialog
-      className={c.product.features ? "focus-dialog" : undefined}
+      className="focus-dialog"
       ref={ref}
       onCancel={close}
       aria-labelledby="details-title"
@@ -54,39 +54,7 @@ function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
         if (e.target === ref.current) close();
       }}
     >
-      {c.product.features ? (
-        <ProductFocus chapter={c} close={close} />
-      ) : (
-        <div className="detail">
-          <ResponsiveImage
-            sizes="(max-width: 700px) 92vw, 380px"
-            asset={c.product.photo}
-            alt={c.ru}
-          />
-          <section>
-            <button
-              className="close"
-              autoFocus
-              onClick={close}
-              aria-label="Закрыть"
-            >
-              ×
-            </button>
-            <div className="meta">{c.title} / DEMO</div>
-            <h2 id="details-title">{c.product.name}</h2>
-            <strong>{price(c.product.price)}</strong>
-            <p>{c.product.benefit}</p>
-            <ul>
-              {c.product.details.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-            <small>
-              Демонстрационная модель. Фото иллюстрирует направление.
-            </small>
-          </section>
-        </div>
-      )}
+      <ProductFocus chapter={c} close={close} />
     </dialog>
   );
 }

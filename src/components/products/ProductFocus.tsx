@@ -1,8 +1,9 @@
 import { useRef, useState, type CSSProperties } from "react";
-import { price, type Chapter } from "../../data/collection";
+import { price, type Product, type Chapter } from "../../data/collection";
 import "../../styles/product-focus.css";
 
-function PhotoZoom({ name, asset }: { name: string; asset: string }) {
+function PhotoZoom({ product }: { product: Product }) {
+  const { name, photo: asset, photoAlt, photoWidth } = product;
   const [zoom, setZoom] = useState(false);
   const [point, setPoint] = useState({ x: 50, y: 50 });
   const frame = useRef<HTMLButtonElement>(null);
@@ -51,16 +52,18 @@ function PhotoZoom({ name, asset }: { name: string; asset: string }) {
       }}
     >
       <img
-        src={"/images/" + asset + (zoom ? "-1800.webp" : "-800.webp")}
+        src={
+          "/images/" + asset + (zoom ? "-" + photoWidth + ".webp" : "-800.webp")
+        }
         srcSet={
           zoom
             ? undefined
-            : [400, 800, 1800]
+            : [400, 800, photoWidth]
                 .map((w) => "/images/" + asset + "-" + w + ".webp " + w + "w")
                 .join(", ")
         }
         sizes="(max-width: 720px) 94vw, 610px"
-        alt="Красный беговой кроссовок с сетчатым верхом, вид сбоку"
+        alt={photoAlt}
       />
       <span className="zoom-control" aria-hidden="true">
         {zoom ? "− Уменьшить" : "+ Увеличить"}
@@ -77,7 +80,10 @@ export function ProductFocus({
 }) {
   const p = chapter.product;
   return (
-    <div className="product-focus">
+    <div
+      className="product-focus"
+      style={{ "--accent": chapter.accent } as CSSProperties}
+    >
       <header className="focus-bar">
         <span className="meta">
           {chapter.title} / {chapter.ru}
@@ -88,15 +94,19 @@ export function ProductFocus({
       </header>
       <div className="focus-layout">
         <div className="focus-visual">
-          <PhotoZoom name={p.name} asset={p.photo} />
-          <small>Демонстрационная модель. Фото иллюстрирует направление.</small>
+          <PhotoZoom product={p} />
+          <small>
+            {chapter.id === "running"
+              ? "Демонстрационная модель. Фото иллюстрирует направление."
+              : "Демонстрационная модель. Изображение создано с помощью ИИ."}
+          </small>
         </div>
         <section className="focus-spec">
           <h2 id="details-title">{p.name}</h2>
           <strong>{price(p.price)}</strong>
           <p>{p.benefit}</p>
           <dl>
-            {p.features?.map((feature) => (
+            {p.features.map((feature) => (
               <div key={feature.title}>
                 <dt>{feature.title}</dt>
                 <dd>{feature.description}</dd>
