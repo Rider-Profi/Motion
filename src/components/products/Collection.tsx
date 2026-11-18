@@ -30,7 +30,7 @@ function ProductCard({ c, open }: { c: Chapter; open: () => void }) {
     </article>
   );
 }
-function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
+export function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current!;
