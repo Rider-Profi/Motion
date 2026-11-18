@@ -10,12 +10,12 @@ function DirectionCard({ chapter: c }: { chapter: Chapter }) {
     <a
       className={"direction " + c.id}
       style={{ "--accent": c.accent } as CSSProperties}
-      href={"#story-" + c.id}
+      href="#collection"
       onClick={() => {
         useIntro.getState().finish();
         select(c.id);
       }}
-      aria-label={"Открыть историю " + c.title}
+      aria-label={"Открыть коллекцию " + c.title}
     >
       <ResponsiveImage
         sizes="(max-width: 700px) 85vw, (max-width: 1250px) 58vw, 750px"

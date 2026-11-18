@@ -1,5 +1,3 @@
-import { Stories } from "./scenes/Stories";
-import "./styles/stories.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/barlow-condensed/latin-800-italic.css";
@@ -19,7 +17,6 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Stories />
         <Collection />
       </main>
       <footer className="shell flex items-center justify-between">
