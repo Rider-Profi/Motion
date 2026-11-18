@@ -532,3 +532,84 @@ dialog::backdrop {
     transform: none;
   }
 }
+/* Photo panels retain the action in frame across portrait and panoramic layouts. */
+.direction {
+  --panel-height: clamp(162px, 13vw, 242px);
+  height: var(--panel-height);
+}
+.direction.running {
+  background: linear-gradient(100deg, #2c1712, #602f22);
+}
+.direction.outdoor {
+  background: linear-gradient(100deg, #10251f, #385046);
+}
+.direction.football {
+  background: linear-gradient(100deg, #121e14, #35492a);
+}
+.direction img {
+  left: auto;
+  right: 0;
+  width: min(78%, calc(var(--panel-height) * 3.25));
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+.direction.running img {
+  object-position: 50% 67%;
+}
+.direction.football img {
+  object-position: 62% 28%;
+}
+.direction.outdoor img {
+  object-position: 62% 45%;
+}
+.intro-host,
+.intro-frame {
+  position: relative;
+}
+.intro-frame .lanes {
+  height: 100%;
+}
+.intro-frame:has(.shoe-stage) .lanes {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.intro-frame:has(.shoe-stage) .direction {
+  height: 100%;
+  min-height: 0;
+}
+.shoe-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.mast {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+}
+.logo-slot {
+  display: inline-flex;
+  width: 36px;
+  height: 18px;
+  align-items: center;
+}
+.shoe-mark {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#collection,
+#directions {
+  scroll-margin-top: 70px;
+}
+@media (max-width: 700px) {
+  .direction {
+    --panel-height: clamp(160px, 44vw, 235px);
+  }
+  .direction img {
+    width: 88%;
+    mask-image: linear-gradient(90deg, transparent, #000 35%);
+  }
+}

@@ -1,3 +1,6 @@
+import { Transformation } from "./Transformation";
+import { useIntro } from "../../features/intro/state";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 import type { CSSProperties } from "react";
 import { chapters, type Chapter } from "../../data/collection";
 import { useCollection } from "../../stores/collection";
@@ -8,13 +11,17 @@ function DirectionCard({ chapter: c }: { chapter: Chapter }) {
       className={"direction " + c.id}
       style={{ "--accent": c.accent } as CSSProperties}
       href="#collection"
-      onClick={() => select(c.id)}
+      onClick={() => {
+        useIntro.getState().finish();
+        select(c.id);
+      }}
       aria-label={"Открыть коллекцию " + c.title}
     >
-      <img
+      <ResponsiveImage
+        sizes="(max-width: 700px) 85vw, (max-width: 1250px) 58vw, 750px"
         alt=""
         fetchPriority={c.id === "running" ? "high" : "auto"}
-        src={"/images/" + c.id + ".jpg"}
+        asset={c.id}
       />
       <span className="veil" />
       <div className="lane-copy">
@@ -55,11 +62,13 @@ export function Hero() {
           </p>
         </div>
       </div>
-      <div className="lanes">
-        {chapters.map((chapter) => (
-          <DirectionCard key={chapter.id} chapter={chapter} />
-        ))}
-      </div>
+      <Transformation>
+        <div className="lanes">
+          {chapters.map((chapter) => (
+            <DirectionCard key={chapter.id} chapter={chapter} />
+          ))}
+        </div>
+      </Transformation>
       <div className="under meta">
         <a href="#collection">↓ &nbsp; К КОЛЛЕКЦИИ</a>
         <span>RUNNING &nbsp;/&nbsp; OUTDOOR &nbsp;/&nbsp; FOOTBALL</span>

@@ -1,3 +1,4 @@
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { useEffect, useRef, useState } from "react";
 import { chapters, price, type Chapter } from "../../data/collection";
 import { useCollection } from "../../stores/collection";
@@ -10,9 +11,10 @@ function ProductCard({ c, open }: { c: Chapter; open: () => void }) {
         className="product-image"
         aria-label={"Подробнее о " + c.product.name}
       >
-        <img
+        <ResponsiveImage
+          sizes="(max-width: 700px) 92vw, (max-width: 1800px) 30vw, 560px"
           loading="lazy"
-          src={"/images/" + c.product.photo + ".jpg"}
+          asset={c.product.photo}
           alt={"Демонстрация обуви для направления " + c.title}
         />
       </button>
@@ -45,7 +47,11 @@ function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
       }}
     >
       <div className="detail">
-        <img src={"/images/" + c.product.photo + ".jpg"} alt={c.ru} />
+        <ResponsiveImage
+          sizes="(max-width: 700px) 92vw, 380px"
+          asset={c.product.photo}
+          alt={c.ru}
+        />
         <section>
           <button
             className="close"
