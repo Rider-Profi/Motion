@@ -1,0 +1,110 @@
+import { useEffect, useRef, useState } from "react";
+import { chapters, price, type Chapter } from "../../data/collection";
+import { useCollection } from "../../stores/collection";
+function ProductCard({ c, open }: { c: Chapter; open: () => void }) {
+  return (
+    <article className="product">
+      <button
+        type="button"
+        onClick={open}
+        className="product-image"
+        aria-label={"Подробнее о " + c.product.name}
+      >
+        <img
+          loading="lazy"
+          src={"/images/" + c.product.photo + ".jpg"}
+          alt={"Демонстрация обуви для направления " + c.title}
+        />
+      </button>
+      <div className="meta category">{c.title}</div>
+      <div className="product-line">
+        <h3>{c.product.name}</h3>
+        <strong>{price(c.product.price)}</strong>
+      </div>
+      <p>{c.product.benefit}</p>
+      <button className="more" onClick={open}>
+        Подробнее ↗
+      </button>
+    </article>
+  );
+}
+function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current!;
+    d.showModal();
+    return () => d.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      onCancel={close}
+      aria-labelledby="details-title"
+      onClick={(e) => {
+        if (e.target === ref.current) close();
+      }}
+    >
+      <div className="detail">
+        <img src={"/images/" + c.product.photo + ".jpg"} alt={c.ru} />
+        <section>
+          <button
+            className="close"
+            autoFocus
+            onClick={close}
+            aria-label="Закрыть"
+          >
+            ×
+          </button>
+          <div className="meta">{c.title} / DEMO</div>
+          <h2 id="details-title">{c.product.name}</h2>
+          <strong>{price(c.product.price)}</strong>
+          <p>{c.product.benefit}</p>
+          <ul>
+            {c.product.details.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <small>Демонстрационная модель. Фото иллюстрирует направление.</small>
+        </section>
+      </div>
+    </dialog>
+  );
+}
+export function Collection() {
+  const { filter, select } = useCollection();
+  const [current, setCurrent] = useState<Chapter | null>(null);
+  return (
+    <section className="collection" id="collection">
+      <div className="shell">
+        <div className="eyeline meta">
+          <span>
+            <i /> FOOTWEAR SELECTION
+          </span>
+          <span>01 — 03</span>
+        </div>
+        <h2>Коллекция</h2>
+        <div className="filters" aria-label="Фильтр по направлению">
+          {([{ id: "all", title: "Все модели" }, ...chapters] as const).map(
+            (c) => (
+              <button
+                aria-pressed={filter === c.id}
+                key={c.id}
+                onClick={() => select(c.id)}
+              >
+                {c.title}
+              </button>
+            ),
+          )}
+        </div>
+        <div className="products">
+          {chapters
+            .filter((c) => filter === "all" || c.id === filter)
+            .map((c) => (
+              <ProductCard key={c.id} c={c} open={() => setCurrent(c)} />
+            ))}
+        </div>
+      </div>
+      {current && <ProductDetails c={current} close={() => setCurrent(null)} />}
+    </section>
+  );
+}
