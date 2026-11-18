@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { price, type Product, type Chapter } from "../../data/collection";
 import "../../styles/product-focus.css";
+import { SizePicker } from "./SizePicker";
 
 function PhotoZoom({ product }: { product: Product }) {
   const { name, photo: asset, photoAlt, photoWidth } = product;
@@ -104,6 +105,7 @@ export function ProductFocus({
         <section className="focus-spec">
           <h2 id="details-title">{p.name}</h2>
           <strong>{price(p.price)}</strong>
+          <SizePicker />
           <p>{p.benefit}</p>
           <dl>
             {p.features.map((feature) => (

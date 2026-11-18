@@ -3,6 +3,87 @@ dialog.focus-dialog {
   max-height: 92dvh;
   overscroll-behavior: contain;
 }
+.size-picker {
+  margin: 18px 0 8px;
+}
+.size-picker legend {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.size-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.size-options label {
+  position: relative;
+  cursor: pointer;
+}
+.size-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.size-options span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid #b4b4a9;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.size-options input:checked + span {
+  background: #191f29;
+  color: white;
+  border-color: #191f29;
+}
+.size-options input:focus-visible + span,
+.size-picker summary:focus-visible {
+  outline: 3px solid #ad431f;
+  outline-offset: 2px;
+}
+.size-picker summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 13px 0;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.size-picker details p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+.size-picker table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.size-picker caption {
+  text-align: left;
+  font-size: 13px;
+  color: #51564f;
+  padding-bottom: 8px;
+}
+.size-picker th,
+.size-picker td {
+  text-align: left;
+  padding: 5px 10px;
+  border-bottom: 1px solid #cfcdc4;
+}
+.size-picker thead {
+  background: #dfded4;
+}
+.size-current {
+  background: #191f29;
+  color: white;
+}
 .focus-bar {
   position: sticky;
   z-index: 2;
