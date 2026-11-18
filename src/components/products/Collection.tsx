@@ -1,13 +1,20 @@
 import { ResponsiveImage } from "../ui/ResponsiveImage";
+import { ProductFocus } from "./ProductFocus";
 import { useEffect, useRef, useState } from "react";
 import { chapters, price, type Chapter } from "../../data/collection";
 import { useCollection } from "../../stores/collection";
-function ProductCard({ c, open }: { c: Chapter; open: () => void }) {
+function ProductCard({
+  c,
+  open,
+}: {
+  c: Chapter;
+  open: (button: HTMLButtonElement) => void;
+}) {
   return (
     <article className="product">
       <button
         type="button"
-        onClick={open}
+        onClick={(e) => open(e.currentTarget)}
         className="product-image"
         aria-label={"Подробнее о " + c.product.name}
       >
@@ -24,7 +31,7 @@ function ProductCard({ c, open }: { c: Chapter; open: () => void }) {
         <strong>{price(c.product.price)}</strong>
       </div>
       <p>{c.product.benefit}</p>
-      <button className="more" onClick={open}>
+      <button className="more" onClick={(e) => open(e.currentTarget)}>
         Подробнее ↗
       </button>
     </article>
@@ -39,6 +46,7 @@ function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
   }, []);
   return (
     <dialog
+      className={c.product.features ? "focus-dialog" : undefined}
       ref={ref}
       onCancel={close}
       aria-labelledby="details-title"
@@ -46,39 +54,50 @@ function ProductDetails({ c, close }: { c: Chapter; close: () => void }) {
         if (e.target === ref.current) close();
       }}
     >
-      <div className="detail">
-        <ResponsiveImage
-          sizes="(max-width: 700px) 92vw, 380px"
-          asset={c.product.photo}
-          alt={c.ru}
-        />
-        <section>
-          <button
-            className="close"
-            autoFocus
-            onClick={close}
-            aria-label="Закрыть"
-          >
-            ×
-          </button>
-          <div className="meta">{c.title} / DEMO</div>
-          <h2 id="details-title">{c.product.name}</h2>
-          <strong>{price(c.product.price)}</strong>
-          <p>{c.product.benefit}</p>
-          <ul>
-            {c.product.details.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-          <small>Демонстрационная модель. Фото иллюстрирует направление.</small>
-        </section>
-      </div>
+      {c.product.features ? (
+        <ProductFocus chapter={c} close={close} />
+      ) : (
+        <div className="detail">
+          <ResponsiveImage
+            sizes="(max-width: 700px) 92vw, 380px"
+            asset={c.product.photo}
+            alt={c.ru}
+          />
+          <section>
+            <button
+              className="close"
+              autoFocus
+              onClick={close}
+              aria-label="Закрыть"
+            >
+              ×
+            </button>
+            <div className="meta">{c.title} / DEMO</div>
+            <h2 id="details-title">{c.product.name}</h2>
+            <strong>{price(c.product.price)}</strong>
+            <p>{c.product.benefit}</p>
+            <ul>
+              {c.product.details.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <small>
+              Демонстрационная модель. Фото иллюстрирует направление.
+            </small>
+          </section>
+        </div>
+      )}
     </dialog>
   );
 }
 export function Collection() {
   const { filter, select } = useCollection();
   const [current, setCurrent] = useState<Chapter | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  function dismiss() {
+    setCurrent(null);
+    requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
+  }
   return (
     <section className="collection" id="collection">
       <div className="shell">
@@ -106,11 +125,18 @@ export function Collection() {
           {chapters
             .filter((c) => filter === "all" || c.id === filter)
             .map((c) => (
-              <ProductCard key={c.id} c={c} open={() => setCurrent(c)} />
+              <ProductCard
+                key={c.id}
+                c={c}
+                open={(button) => {
+                  opener.current = button;
+                  setCurrent(c);
+                }}
+              />
             ))}
         </div>
       </div>
-      {current && <ProductDetails c={current} close={() => setCurrent(null)} />}
+      {current && <ProductDetails c={current} close={dismiss} />}
     </section>
   );
 }

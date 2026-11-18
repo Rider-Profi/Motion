@@ -5,6 +5,7 @@ export interface Product {
   photo: string;
   benefit: string;
   details: string[];
+  features?: { title: string; description: string }[];
 }
 export interface Chapter {
   id: Discipline;
@@ -28,6 +29,23 @@ export const chapters: Chapter[] = [
       price: 14900,
       photo: "runner",
       benefit: "Мягкий перекат на длинной дистанции.",
+      features: [
+        {
+          title: "Амортизирующая пена",
+          description:
+            "При приземлении слой пены сжимается и смягчает контакт стопы с асфальтом.",
+        },
+        {
+          title: "Гибкая подошва",
+          description:
+            "Передняя часть сгибается у основания пальцев, помогая перейти от переката к отталкиванию.",
+        },
+        {
+          title: "Воздухопроницаемый верх",
+          description:
+            "Открытые ячейки сетки пропускают воздух над стопой во время бега.",
+        },
+      ],
       details: [
         "Дышащий сетчатый верх",
         "Гибкая передняя часть",

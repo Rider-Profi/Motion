@@ -1,0 +1,110 @@
+import { useRef, useState, type CSSProperties } from "react";
+import { price, type Chapter } from "../../data/collection";
+import "../../styles/product-focus.css";
+
+function PhotoZoom({ name, asset }: { name: string; asset: string }) {
+  const [zoom, setZoom] = useState(false);
+  const [point, setPoint] = useState({ x: 50, y: 50 });
+  const frame = useRef<HTMLButtonElement>(null);
+  function focusAt(clientX: number, clientY: number) {
+    const box = frame.current!.getBoundingClientRect();
+    const clamp = (n: number) => Math.max(0, Math.min(100, n));
+    setPoint({
+      x: clamp(((clientX - box.left) / box.width) * 100),
+      y: clamp(((clientY - box.top) / box.height) * 100),
+    });
+  }
+  return (
+    <button
+      ref={frame}
+      type="button"
+      className="focus-photo"
+      aria-label={"Увеличение фотографии " + name}
+      aria-pressed={zoom}
+      style={{ "--origin": point.x + "% " + point.y + "%" } as CSSProperties}
+      onClick={(e) => {
+        if (!zoom) {
+          if (e.detail) focusAt(e.clientX, e.clientY);
+          else setPoint({ x: 50, y: 50 });
+        }
+        setZoom(!zoom);
+      }}
+      onPointerMove={(e) => {
+        if (zoom && e.pointerType === "mouse") focusAt(e.clientX, e.clientY);
+      }}
+      onKeyDown={(e) => {
+        if (!zoom) return;
+        const delta: Record<string, [number, number]> = {
+          ArrowLeft: [-12, 0],
+          ArrowRight: [12, 0],
+          ArrowUp: [0, -12],
+          ArrowDown: [0, 12],
+        };
+        const step = delta[e.key];
+        if (step) {
+          e.preventDefault();
+          setPoint((p) => ({
+            x: Math.max(0, Math.min(100, p.x + step[0])),
+            y: Math.max(0, Math.min(100, p.y + step[1])),
+          }));
+        }
+      }}
+    >
+      <img
+        src={"/images/" + asset + (zoom ? "-1800.webp" : "-800.webp")}
+        srcSet={
+          zoom
+            ? undefined
+            : [400, 800, 1800]
+                .map((w) => "/images/" + asset + "-" + w + ".webp " + w + "w")
+                .join(", ")
+        }
+        sizes="(max-width: 720px) 94vw, 610px"
+        alt="Красный беговой кроссовок с сетчатым верхом, вид сбоку"
+      />
+      <span className="zoom-control" aria-hidden="true">
+        {zoom ? "− Уменьшить" : "+ Увеличить"}
+      </span>
+    </button>
+  );
+}
+export function ProductFocus({
+  chapter,
+  close,
+}: {
+  chapter: Chapter;
+  close: () => void;
+}) {
+  const p = chapter.product;
+  return (
+    <div className="product-focus">
+      <header className="focus-bar">
+        <span className="meta">
+          {chapter.title} / {chapter.ru}
+        </span>
+        <button autoFocus onClick={close} aria-label="Закрыть">
+          ×
+        </button>
+      </header>
+      <div className="focus-layout">
+        <div className="focus-visual">
+          <PhotoZoom name={p.name} asset={p.photo} />
+          <small>Демонстрационная модель. Фото иллюстрирует направление.</small>
+        </div>
+        <section className="focus-spec">
+          <h2 id="details-title">{p.name}</h2>
+          <strong>{price(p.price)}</strong>
+          <p>{p.benefit}</p>
+          <dl>
+            {p.features?.map((feature) => (
+              <div key={feature.title}>
+                <dt>{feature.title}</dt>
+                <dd>{feature.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </div>
+  );
+}
