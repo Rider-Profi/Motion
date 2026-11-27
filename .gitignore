@@ -6,3 +6,4 @@ work/
 .env*
 .vercel/
 .neon
+/.openai/
