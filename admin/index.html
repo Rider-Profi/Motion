@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>MOTION — Редактор каталога</title>
+    <link rel="stylesheet" href="/admin/editor.css" />
+    <script type="module" src="/admin/editor.js"></script>
+  </head>
+  <body>
+    <header>
+      <b>MOTION</b><span>Редактор каталога</span
+      ><a href="/" target="_blank" rel="noopener">Витрина ↗</a>
+    </header>
+    <main>
+      <aside hidden>
+        <h2>Модели</h2>
+        <nav aria-label="Выбор модели"></nav>
+        <button id="collections">Коллекции</button
+        ><button id="logout">Выйти</button>
+      </aside>
+      <section>
+        <p id="status" role="status"></p>
+        <form id="login">
+          <h1>Вход в редактор</h1>
+          <label
+            >Пароль администратора<input
+              required
+              type="password"
+              autocomplete="current-password"
+              name="password" /></label
+          ><button type="submit">Войти</button>
+        </form>
+        <form id="model" hidden>
+          <h1></h1>
+          <label>Название<input name="name" required maxlength="80" /></label
+          ><label
+            >Цена, ₽<input
+              name="price"
+              required
+              type="number"
+              min="1"
+              max="99999999"
+              step="1" /></label
+          ><label
+            >Краткое описание<textarea
+              name="benefit"
+              required
+              maxlength="240"
+            ></textarea></label
+          ><label
+            >Описание изображения<textarea
+              name="photoAlt"
+              required
+              maxlength="400"
+            ></textarea>
+          </label>
+          <h2>Характеристики</h2>
+          <div id="features"></div>
+          <footer>
+            <button type="submit">Сохранить</button
+            ><button type="reset">Отменить правки</button>
+          </footer>
+        </form>
+        <form id="looks" hidden>
+          <h1>Коллекции</h1>
+          <div id="groups"></div>
+          <button type="button" id="add">Добавить коллекцию</button>
+          <footer>
+            <button type="submit">Сохранить коллекции</button
+            ><button type="reset">Отменить правки</button>
+          </footer>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

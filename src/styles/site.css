@@ -613,3 +613,6 @@ dialog::backdrop {
     mask-image: linear-gradient(90deg, transparent, #000 35%);
   }
 }
+.portfolio-note {max-width:62ch; color:#51564f; font-size:14px; line-height:1.5;}
+
+.look-filter{margin:18px 0 0;font-size:14px}.look-filter select{margin-left:7px;border:1px solid #aaa89e;padding:8px;max-width:100%}.look-filter p{margin:8px 0;color:#51564f}

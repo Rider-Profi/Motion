@@ -1,0 +1,156 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #1a211d;
+  background: #f5f0e8;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #191f29;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 5vw;
+}
+header b {
+  font: italic 900 30px/1 Arial;
+  color: #ff8757;
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 28px 5vw;
+  display: grid;
+  grid-template-columns: minmax(155px, 1fr) minmax(0, 3fr);
+  gap: 5vw;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 60px);
+  letter-spacing: -0.05em;
+  margin: 12px 0 24px;
+}
+h2 {
+  font-size: 17px;
+}
+nav {
+  display: grid;
+  gap: 6px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #999e96;
+  background: transparent;
+  border-radius: 4px;
+}
+nav button {
+  text-align: left;
+}
+nav button[aria-current="true"],
+button[type="submit"] {
+  background: #191f29;
+  color: white;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  margin: 14px 0;
+  font-weight: 600;
+}
+input,
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #989d95;
+  background: #fffdf8;
+  border-radius: 3px;
+}
+textarea {
+  min-height: 66px;
+  resize: vertical;
+}
+fieldset {
+  border: 0;
+  border-top: 1px solid #b7b9ad;
+  padding: 0;
+  margin: 20px 0;
+}
+legend {
+  padding-right: 10px;
+  font-size: 13px;
+}
+footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+}
+small {
+  color: #51574f;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ac421b;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.6;
+}
+#status:empty {
+  display: none;
+}
+@media (max-width: 660px) {
+  main {
+    display: block;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  h1 {
+    margin-top: 24px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+header a {
+  margin-left: auto;
+  color: white;
+  font-size: 14px;
+}
+aside > button {
+  margin-top: 14px;
+}
+main:has(#login:not([hidden])) {
+  display: block;
+  max-width: 600px;
+  margin: 8vh auto;
+}
+label.member {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+}
+label.member input {
+  width: auto;
+}
+#groups > fieldset {
+  padding: 12px 0 24px;
+}
+#status:not(:empty) {
+  border-left: 3px solid #ff642e;
+  padding: 8px 12px;
+}

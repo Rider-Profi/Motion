@@ -1,3 +1,4 @@
+import { loadCatalog } from "./data/collection";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/barlow-condensed/latin-800-italic.css";
@@ -26,8 +27,21 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const root = createRoot(document.getElementById("root")!);
+loadCatalog()
+  .then(() =>
+    root.render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    ),
+  )
+  .catch(() =>
+    root.render(
+      <main className="shell">
+        <h1>MOTION</h1>
+        <p>Не удалось загрузить каталог.</p>
+        <button onClick={() => location.reload()}>Попробовать снова</button>
+      </main>,
+    ),
+  );

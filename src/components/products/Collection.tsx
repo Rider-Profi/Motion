@@ -2,7 +2,7 @@ import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { ProductFocus } from "./ProductFocus";
 import { linkedChapter, productHash } from "./productLink";
 import { useEffect, useRef, useState } from "react";
-import { chapters, price, type Chapter } from "../../data/collection";
+import { chapters, looks, price, type Chapter } from "../../data/collection";
 import { useCollection } from "../../stores/collection";
 function ProductCard({
   c,
@@ -71,7 +71,8 @@ function ProductDetails({
   );
 }
 export function Collection() {
-  const { filter, select } = useCollection();
+  const { filter, select, lookId, selectLook } = useCollection();
+  const look = looks.find((item) => item.id === lookId);
   const [current, setCurrent] = useState(linkedChapter);
   const opener = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
@@ -85,6 +86,7 @@ export function Collection() {
   }, []);
   function browse() {
     if (!current) return;
+
     select(current.id);
     history.replaceState(null, "", "#collection");
     opener.current = null;
@@ -114,13 +116,37 @@ export function Collection() {
           <span>01 — 03</span>
         </div>
         <h2>Коллекция</h2>
+        <p className="portfolio-note">
+          Проект для портфолио. Модели, цены и размерная сетка демонстрационные.
+        </p>
+        <div className="look-filter">
+          <label>
+            Коллекция{" "}
+            <select
+              value={lookId}
+              onChange={(e) => {
+                selectLook(e.target.value);
+              }}
+            >
+              <option value="">Все коллекции</option>
+              {looks.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {look && <p>{look.description}</p>}
+        </div>
         <div className="filters" aria-label="Фильтр по направлению">
           {([{ id: "all", title: "Все модели" }, ...chapters] as const).map(
             (c) => (
               <button
                 aria-pressed={filter === c.id}
                 key={c.id}
-                onClick={() => select(c.id)}
+                onClick={() => {
+                  select(c.id);
+                }}
               >
                 {c.title}
               </button>
@@ -129,7 +155,13 @@ export function Collection() {
         </div>
         <div className="products">
           {chapters
-            .filter((c) => filter === "all" || c.id === filter)
+            .filter(
+              (c) =>
+                (filter === "all" || c.id === filter) &&
+                (!look ||
+                  filter !== "all" ||
+                  look.models.includes(c.product.slug)),
+            )
             .map((c) => (
               <ProductCard
                 key={c.id}
