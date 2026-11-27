@@ -154,3 +154,45 @@ label.member input {
   border-left: 3px solid #ff642e;
   padding: 8px 12px;
 }
+
+#items {
+  display: grid;
+  gap: 4px;
+}
+aside hr {
+  margin: 18px 0;
+  border: 0;
+  border-top: 1px solid #bbb;
+}
+#version {
+  font-size: 13px;
+}
+select {
+  font: inherit;
+  padding: 10px;
+  background: #fffdf8;
+}
+.gallery-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.gallery-row img {
+  width: 92px;
+  height: 64px;
+  object-fit: contain;
+  background: #ddd;
+}
+.gallery-row button {
+  font-size: 13px;
+}
+#items [aria-current="true"] {
+  font-weight: 700;
+  background: #d9dbce;
+}
+#publish {
+  background: #1d332b;
+  color: white;
+}

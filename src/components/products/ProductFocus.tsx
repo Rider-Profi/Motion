@@ -1,11 +1,18 @@
 import { useRef, useState, type CSSProperties } from "react";
-import { price, type Product, type Chapter } from "../../data/collection";
+import {
+  mediaUrl,
+  price,
+  type Product,
+  type Chapter,
+} from "../../data/collection";
 import "../../styles/product-focus.css";
 import { SizePicker } from "./SizePicker";
 import { productHash } from "./productLink";
 
-function PhotoZoom({ product }: { product: Product }) {
-  const { name, photo: asset, photoAlt, photoWidth } = product;
+function PhotoZoom({ product, asset }: { product: Product; asset: string }) {
+  const { name, photoAlt } = product;
+  const uploaded = asset.startsWith("media-"),
+    photoWidth = asset === "runner" ? 1800 : 1536;
   const [zoom, setZoom] = useState(false);
   const [point, setPoint] = useState({ x: 50, y: 50 });
   const frame = useRef<HTMLButtonElement>(null);
@@ -55,10 +62,14 @@ function PhotoZoom({ product }: { product: Product }) {
     >
       <img
         src={
-          "/images/" + asset + (zoom ? "-" + photoWidth + ".webp" : "-800.webp")
+          uploaded
+            ? mediaUrl(asset)
+            : "/images/" +
+              asset +
+              (zoom ? "-" + photoWidth + ".webp" : "-800.webp")
         }
         srcSet={
-          zoom
+          uploaded || zoom
             ? undefined
             : [400, 800, photoWidth]
                 .map((w) => "/images/" + asset + "-" + w + ".webp " + w + "w")
@@ -83,6 +94,8 @@ export function ProductFocus({
   browse: () => void;
 }) {
   const p = chapter.product;
+  const photos = p.photos ?? [p.photo];
+  const [photo, setPhoto] = useState(0);
   const [share, setShare] = useState<"idle" | "copied" | "manual">("idle");
   const url = new URL(
     productHash(p),
@@ -111,11 +124,26 @@ export function ProductFocus({
       </header>
       <div className="focus-layout">
         <div className="focus-visual">
-          <PhotoZoom product={p} />
+          <PhotoZoom key={photos[photo]} product={p} asset={photos[photo]} />
+          {photos.length > 1 && (
+            <div className="photo-pages">
+              {photos.map((id, i) => (
+                <button
+                  key={id}
+                  aria-pressed={photo === i}
+                  onClick={() => setPhoto(i)}
+                >
+                  Фото {i + 1}
+                </button>
+              ))}
+            </div>
+          )}
           <small>
-            {chapter.id === "running"
-              ? "Демонстрационная модель. Фото иллюстрирует направление."
-              : "Демонстрационная модель. Изображение создано с помощью ИИ."}
+            {photos[photo].startsWith("media-")
+              ? "Фотография модели."
+              : photos[photo] === "runner"
+                ? "Демонстрационная модель. Фото иллюстрирует направление."
+                : "Демонстрационная модель. Изображение создано с помощью ИИ."}
           </small>
         </div>
         <section className="focus-spec">

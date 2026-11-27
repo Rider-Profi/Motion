@@ -10,5 +10,5 @@ export const useCollection = create<State>((set) => ({
   filter: "all",
   lookId: "",
   selectLook: (lookId) => set({ lookId, filter: "all" }),
-  select: (filter) => set({ filter, lookId: "" }),
+  select: (filter) => set({ filter }),
 }));

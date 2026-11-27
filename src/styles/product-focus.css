@@ -239,3 +239,25 @@ dialog.focus-dialog {
   border: 1px solid #9b9d95;
   padding: 7px;
 }
+
+.photo-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+}
+.photo-pages button {
+  padding: 6px 12px;
+  border: 1px solid #888;
+}
+.photo-pages [aria-pressed="true"] {
+  color: white;
+  background: #191f29;
+}
+.preview-banner {
+  background: #f4d197;
+  color: #26241c;
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+}

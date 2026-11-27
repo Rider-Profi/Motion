@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, realpath } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
-import { PGlite } from "@electric-sql/pglite";
+import { neonQuery } from "../server/neon-query.mjs";
 import { initialize, handler } from "../server/catalog.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const state = resolve(
@@ -24,11 +24,17 @@ if (!process.env.ADMIN_PASSWORD) {
 }
 const password =
   process.env.ADMIN_PASSWORD || (await readFile(keyFile, "utf8")).trim();
-const db = new PGlite(resolve(state, "postgres")),
-  query = async (t, p) => (await db.query(t, p)).rows;
-await initialize(query);
+const useNeon = process.argv.includes("--neon");
+async function offlineQuery() {
+  const { PGlite } = await import("@electric-sql/pglite");
+  const db = new PGlite(resolve(state, "postgres"));
+  const query = async (t, p) => (await db.query(t, p)).rows;
+  await initialize(query);
+  return query;
+}
+const query = useNeon ? neonQuery() : await offlineQuery();
 const api = handler(query, password),
-  port = Number(process.env.MOTION_PORT || 5188);
+  port = Number(process.env.MOTION_PORT || (useNeon ? 5190 : 5188));
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
@@ -93,6 +99,7 @@ http
     }
   })
   .listen(port, "127.0.0.1", () => {
+    console.log("Catalog database: " + (useNeon ? "Neon Postgres" : "local PGlite"));
     console.log("Редактор: http://127.0.0.1:" + port + "/admin/");
     if (!process.env.ADMIN_PASSWORD)
       console.log("Файл локального пароля: " + keyFile);

@@ -15,9 +15,19 @@
     </header>
     <main>
       <aside hidden>
-        <h2>Модели</h2>
-        <nav aria-label="Выбор модели"></nav>
-        <button id="collections">Коллекции</button
+        <nav aria-label="Разделы редактора">
+          <button data-section="products">Карточки</button
+          ><button data-section="collections">Коллекции</button
+          ><button data-section="directions">Направления</button>
+        </nav>
+        <h2 id="list-title"></h2>
+        <div id="items"></div>
+        <button id="add"></button>
+        <hr />
+        <div id="version"></div>
+        <small id="destination"></small>
+        <button id="preview">Предпросмотр витрины ↗</button
+        ><button id="publish">Опубликовать изменения</button
         ><button id="logout">Выйти</button>
       </aside>
       <section>
@@ -32,43 +42,11 @@
               name="password" /></label
           ><button type="submit">Войти</button>
         </form>
-        <form id="model" hidden>
+        <form id="editor" hidden>
           <h1></h1>
-          <label>Название<input name="name" required maxlength="80" /></label
-          ><label
-            >Цена, ₽<input
-              name="price"
-              required
-              type="number"
-              min="1"
-              max="99999999"
-              step="1" /></label
-          ><label
-            >Краткое описание<textarea
-              name="benefit"
-              required
-              maxlength="240"
-            ></textarea></label
-          ><label
-            >Описание изображения<textarea
-              name="photoAlt"
-              required
-              maxlength="400"
-            ></textarea>
-          </label>
-          <h2>Характеристики</h2>
-          <div id="features"></div>
+          <div id="fields"></div>
           <footer>
-            <button type="submit">Сохранить</button
-            ><button type="reset">Отменить правки</button>
-          </footer>
-        </form>
-        <form id="looks" hidden>
-          <h1>Коллекции</h1>
-          <div id="groups"></div>
-          <button type="button" id="add">Добавить коллекцию</button>
-          <footer>
-            <button type="submit">Сохранить коллекции</button
+            <button type="submit">Сохранить черновик</button
             ><button type="reset">Отменить правки</button>
           </footer>
         </form>

@@ -2,7 +2,13 @@ import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { ProductFocus } from "./ProductFocus";
 import { linkedChapter, productHash } from "./productLink";
 import { useEffect, useRef, useState } from "react";
-import { chapters, looks, price, type Chapter } from "../../data/collection";
+import {
+  chapters,
+  directions,
+  looks,
+  price,
+  type Chapter,
+} from "../../data/collection";
 import { useCollection } from "../../stores/collection";
 function ProductCard({
   c,
@@ -87,6 +93,7 @@ export function Collection() {
   function browse() {
     if (!current) return;
 
+    selectLook("");
     select(current.id);
     history.replaceState(null, "", "#collection");
     opener.current = null;
@@ -113,7 +120,7 @@ export function Collection() {
           <span>
             <i /> FOOTWEAR SELECTION
           </span>
-          <span>01 — 03</span>
+          <span>{chapters.length} мод.</span>
         </div>
         <h2>Коллекция</h2>
         <p className="portfolio-note">
@@ -139,19 +146,32 @@ export function Collection() {
           {look && <p>{look.description}</p>}
         </div>
         <div className="filters" aria-label="Фильтр по направлению">
-          {([{ id: "all", title: "Все модели" }, ...chapters] as const).map(
-            (c) => (
-              <button
-                aria-pressed={filter === c.id}
-                key={c.id}
-                onClick={() => {
-                  select(c.id);
-                }}
-              >
-                {c.title}
-              </button>
-            ),
-          )}
+          {(
+            [
+              { id: "all", title: "Все модели" },
+              ...directions
+                .map((d) => ({ id: d.id, title: d.name }))
+                .filter(
+                  (d) =>
+                    !look ||
+                    look.directions?.includes(d.id) ||
+                    chapters.some(
+                      (c) =>
+                        c.id === d.id && look.models.includes(c.product.slug),
+                    ),
+                ),
+            ] as const
+          ).map((c) => (
+            <button
+              aria-pressed={filter === c.id}
+              key={c.id}
+              onClick={() => {
+                select(c.id);
+              }}
+            >
+              {c.title}
+            </button>
+          ))}
         </div>
         <div className="products">
           {chapters
@@ -159,12 +179,12 @@ export function Collection() {
               (c) =>
                 (filter === "all" || c.id === filter) &&
                 (!look ||
-                  filter !== "all" ||
+                  look.directions?.includes(c.id) ||
                   look.models.includes(c.product.slug)),
             )
             .map((c) => (
               <ProductCard
-                key={c.id}
+                key={c.product.slug}
                 c={c}
                 open={(button) => {
                   opener.current = button;

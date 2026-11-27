@@ -18,7 +18,7 @@ export function Brand() {
 }
 export function Header() {
   const { phase, finish } = useIntro();
-  const reset = useCollection((s) => s.select);
+  const reset = useCollection((s) => s.selectLook);
   return (
     <header className="shell mast" data-intro={phase}>
       <Brand />
@@ -26,14 +26,14 @@ export function Header() {
         <>
           <nav aria-label="Основная навигация">
             <a href="#directions">Направления</a>
-            <a href="#collection" onClick={() => reset("all")}>
+            <a href="#collection" onClick={() => reset("")}>
               Коллекция
             </a>
           </nav>
           <a
             className="catalog-link"
             href="#collection"
-            onClick={() => reset("all")}
+            onClick={() => reset("")}
           >
             Каталог <span aria-hidden="true">↗</span>
           </a>
